@@ -1,0 +1,1587 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#3b0714" />
+    <title>Heartspace — Welcome back</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        color: #fff4f5;
+        background: #3b0714;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        --rose: #e66d83;
+        --rose-dark: #ca526a;
+        --muted: #8b7d89;
+        --heart-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath fill='%23e66d83' stroke='%23fff' stroke-width='1.5' d='M16 28S3 20 3 11a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 9-13 17-13 17Z'/%3E%3C/svg%3E") 16 12, auto;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        cursor: var(--heart-cursor);
+        background:
+          radial-gradient(ellipse at 12% 20%, rgb(154 27 59 / 62%) 0, transparent 34%),
+          radial-gradient(ellipse at 90% 83%, rgb(111 13 53 / 76%) 0, transparent 38%),
+          linear-gradient(135deg, #26050d, #5a0b1b 52%, #330717);
+      }
+
+      .cursor-trail {
+        position: fixed;
+        z-index: 10;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      button,
+      a,
+      input {
+        cursor: var(--heart-cursor);
+      }
+
+      .page {
+        display: grid;
+        min-height: 100vh;
+        grid-template-rows: auto 1fr auto;
+        padding: 28px clamp(20px, 6vw, 88px) 22px;
+      }
+
+      .topbar,
+      .footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: inherit;
+        font-size: 17px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        border-radius: 13px;
+        background: #ffe4e7;
+        color: var(--rose);
+        font-size: 21px;
+      }
+
+      .account-menu {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: #f1c8d0;
+        font-size: 13px;
+      }
+
+      .account-greeting {
+        max-width: 180px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .signout-button {
+        padding: 8px 13px;
+        border: 1px solid rgb(255 208 217 / 45%);
+        border-radius: 999px;
+        background: rgb(255 255 255 / 8%);
+        color: #fff1f3;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .signout-button:hover {
+        background: rgb(255 255 255 / 16%);
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .top-note,
+      .footer {
+        color: #f1c8d0;
+        font-size: 13px;
+      }
+
+      .top-note a,
+      .footer a {
+        color: #ffd0d9;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .top-note a:hover,
+      .footer a:hover {
+        text-decoration: underline;
+      }
+
+      main {
+        display: grid;
+        place-items: center;
+        padding: 40px 0;
+      }
+
+      .login-layout {
+        display: grid;
+        width: min(100%, 930px);
+        grid-template-columns: minmax(0, 1fr) minmax(145px, 0.55fr) minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(16px, 2vw, 22px);
+      }
+
+      .welcome {
+        position: relative;
+        padding: 12px 0;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 18px;
+        color: #ffc0cd;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 22px;
+        height: 1px;
+        background: currentColor;
+        content: "";
+      }
+
+      .rotating-quote {
+        max-width: 440px;
+        margin: 0 0 30px;
+        color: #f0d1d8;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(42px, 6vw, 66px);
+        font-style: italic;
+        font-weight: 500;
+        letter-spacing: -0.055em;
+        line-height: 1.03;
+      }
+
+      .rotating-quote::before {
+        color: #ff9eae;
+        content: "“";
+      }
+
+      .rotating-quote::after {
+        color: #ff9eae;
+        content: "”";
+      }
+
+      .love-note {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #f4dce1;
+        font-size: 12px;
+      }
+
+      .avatar-stack {
+        display: flex;
+        padding-left: 2px;
+      }
+
+      .avatar {
+        display: grid;
+        width: 30px;
+        height: 30px;
+        margin-left: -3px;
+        place-items: center;
+        border: 2px solid #fff7f6;
+        border-radius: 50%;
+        background: #f6d3d7;
+        font-size: 14px;
+      }
+
+      .avatar:nth-child(2) {
+        background: #eedcf0;
+      }
+
+      .avatar:nth-child(3) {
+        background: #f6e3c8;
+      }
+
+      .love-note strong {
+        color: #fff4f5;
+      }
+
+      .card {
+        padding: clamp(28px, 5vw, 44px);
+        border: 1px solid rgb(255 255 255 / 88%);
+        border-radius: 26px;
+        background: rgb(255 255 255 / 86%);
+        box-shadow: 0 24px 70px rgb(14 0 5 / 32%), 0 0 42px rgb(232 89 123 / 12%);
+        backdrop-filter: blur(12px);
+        color: #382b37;
+      }
+
+      .card h2 {
+        margin: 0 0 8px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 30px;
+        font-weight: 500;
+        letter-spacing: -0.035em;
+      }
+
+      .card-intro {
+        margin: 0 0 27px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .mascot-stage {
+        position: relative;
+        display: grid;
+        min-height: 240px;
+        place-items: center;
+      }
+
+      .mascot-stage::before {
+        position: absolute;
+        width: 200px;
+        aspect-ratio: 1;
+        border: 1px solid rgb(255 255 255 / 80%);
+        border-radius: 50%;
+        background: radial-gradient(circle, rgb(255 231 237 / 95%), rgb(255 243 246 / 25%) 68%, transparent 69%);
+        content: "";
+      }
+
+      .bear-doll {
+        position: relative;
+        z-index: 1;
+        width: clamp(145px, 18vw, 190px);
+        height: auto;
+        overflow: visible;
+        filter: drop-shadow(0 12px 10px rgb(202 82 106 / 18%));
+        animation: bear-bob 3s ease-in-out infinite;
+      }
+
+      .mascot-heart {
+        position: absolute;
+        z-index: 2;
+        color: #e7839b;
+        font-size: 19px;
+        animation: float-heart 2.8s ease-in-out infinite;
+      }
+
+      .mascot-heart-one {
+        top: 22%;
+        left: 8%;
+      }
+
+      .mascot-heart-two {
+        right: 8%;
+        bottom: 23%;
+        color: #f2a7ba;
+        font-size: 14px;
+        animation-delay: -1.2s;
+      }
+
+      @keyframes bear-bob {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+
+      @keyframes float-heart {
+        0%,
+        100% {
+          transform: translateY(0) scale(1);
+          opacity: 0.65;
+        }
+
+        50% {
+          transform: translateY(-7px) scale(1.12);
+          opacity: 1;
+        }
+      }
+
+      .bear-pupil {
+        transform-box: fill-box;
+        transform-origin: center;
+        transition: transform 100ms ease-out;
+      }
+
+      .field {
+        margin-bottom: 17px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        color: #514450;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .input-wrap {
+        position: relative;
+      }
+
+      input {
+        width: 100%;
+        height: 48px;
+        padding: 0 14px;
+        border: 1px solid #eee5eb;
+        border-radius: 12px;
+        outline: none;
+        background: #fffdfd;
+        color: #382b37;
+        font: inherit;
+        font-size: 13px;
+        transition: border-color 160ms ease, box-shadow 160ms ease;
+      }
+
+      input::placeholder {
+        color: #b8adb7;
+      }
+
+      input:focus {
+        border-color: #e990a0;
+        box-shadow: 0 0 0 3px rgb(230 109 131 / 13%);
+      }
+
+      .password-input {
+        padding-right: 68px;
+      }
+
+      .toggle-password {
+        position: absolute;
+        top: 50%;
+        right: 12px;
+        padding: 5px;
+        transform: translateY(-50%);
+        border: 0;
+        background: transparent;
+        color: var(--rose-dark);
+        font: inherit;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .form-options {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 2px 0 21px;
+        font-size: 11px;
+      }
+
+      .remember {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin: 0;
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .remember input {
+        width: 14px;
+        height: 14px;
+        margin: 0;
+        accent-color: var(--rose);
+      }
+
+      .form-options a,
+      .signup a {
+        color: var(--rose-dark);
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .form-options a:hover,
+      .signup a:hover {
+        text-decoration: underline;
+      }
+
+      .submit-button {
+        width: 100%;
+        min-height: 48px;
+        border: 0;
+        border-radius: 12px;
+        background: linear-gradient(110deg, #e9788c, #d95e79);
+        box-shadow: 0 8px 18px rgb(217 94 121 / 23%);
+        color: #fff;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 800;
+        transition: transform 160ms ease, box-shadow 160ms ease;
+      }
+
+      .submit-button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 11px 22px rgb(217 94 121 / 29%);
+      }
+
+      .submit-button:focus-visible,
+      .toggle-password:focus-visible,
+      a:focus-visible,
+      input:focus-visible {
+        outline: 3px solid rgb(230 109 131 / 35%);
+        outline-offset: 3px;
+      }
+
+      .signup {
+        margin: 20px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+        text-align: center;
+      }
+
+      .message {
+        min-height: 18px;
+        margin: 14px 0 0;
+        color: var(--rose-dark);
+        font-size: 11px;
+        line-height: 1.5;
+        text-align: center;
+      }
+
+      .footer {
+        justify-content: center;
+        gap: 6px;
+        text-align: center;
+      }
+
+      .dashboard-screen {
+        display: block;
+        width: 100%;
+        padding: 48px 0;
+      }
+
+      .dashboard-content {
+        width: min(100%, 980px);
+        margin: 0 auto;
+      }
+
+      .dashboard-hero {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 28px;
+        color: #fff4f5;
+      }
+
+      .dashboard-hero .eyebrow {
+        margin-bottom: 12px;
+      }
+
+      .dashboard-title {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(36px, 5vw, 56px);
+        font-weight: 500;
+        letter-spacing: -0.05em;
+        line-height: 1.08;
+      }
+
+      .dashboard-title span {
+        color: #ff9eae;
+        font-style: italic;
+      }
+
+      .dashboard-subtitle {
+        margin: 12px 0 0;
+        color: #f1c8d0;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .dashboard-date {
+        flex: 0 0 auto;
+        padding: 11px 15px;
+        border: 1px solid rgb(255 208 217 / 25%);
+        border-radius: 999px;
+        color: #ffe1e7;
+        font-size: 12px;
+      }
+
+      .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .dashboard-panel {
+        padding: clamp(24px, 4vw, 34px);
+        border: 1px solid rgb(255 255 255 / 75%);
+        border-radius: 23px;
+        background: rgb(255 250 250 / 96%);
+        box-shadow: 0 20px 55px rgb(14 0 5 / 22%);
+        color: #382b37;
+      }
+
+      .panel-label {
+        margin: 0 0 14px;
+        color: var(--rose-dark);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      .daily-quote {
+        margin: 0;
+        color: #5d2c3e;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(26px, 3vw, 36px);
+        font-style: italic;
+        line-height: 1.25;
+      }
+
+      .panel-caption {
+        margin: 16px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .dashboard-panel h2 {
+        margin: 0 0 18px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 23px;
+        font-weight: 500;
+      }
+
+      .task-list {
+        display: grid;
+        gap: 13px;
+      }
+
+      .dashboard-task {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        color: #665562;
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .dashboard-task input {
+        flex: 0 0 auto;
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        accent-color: var(--rose-dark);
+      }
+
+      .game-instructions {
+        margin: -7px 0 14px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .game-stats {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 9px;
+        color: #725465;
+        font-size: 12px;
+      }
+
+      .game-stats strong {
+        color: #a33c5a;
+        font-size: 15px;
+      }
+
+      .game-arena {
+        position: relative;
+        display: grid;
+        min-height: 145px;
+        overflow: hidden;
+        place-items: center;
+        border: 1px dashed #edc1cc;
+        border-radius: 17px;
+        background:
+          radial-gradient(circle at 50% 45%, #fff 0, #fff7f8 68%),
+          #fff7f8;
+      }
+
+      .game-heart {
+        position: absolute;
+        display: grid;
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        place-items: center;
+        transform: translate(-50%, -50%);
+        border: 0;
+        background: transparent;
+        font-size: 34px;
+        line-height: 1;
+        filter: drop-shadow(0 4px 5px rgb(202 82 106 / 25%));
+        transition: left 130ms ease-out, top 130ms ease-out, scale 130ms ease-out;
+      }
+
+      .game-heart:hover {
+        scale: 1.15;
+      }
+
+      .game-heart:focus-visible {
+        outline: 2px solid #ca526a;
+        outline-offset: 2px;
+        border-radius: 50%;
+      }
+
+      .game-message {
+        margin: 0;
+        padding: 12px;
+        color: #866c7a;
+        font-size: 12px;
+        line-height: 1.5;
+        text-align: center;
+      }
+
+      .game-start {
+        margin-top: 14px;
+      }
+
+      .pixel-launch {
+        margin-top: 23px;
+        padding-top: 20px;
+        border-top: 1px solid #f0dfe4;
+      }
+
+      .pixel-launch h3 {
+        margin: 0;
+        color: #5d2c3e;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 19px;
+        font-weight: 500;
+      }
+
+      .pixel-launch p {
+        margin: 7px 0 13px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .pixel-dialog {
+        width: min(440px, calc(100% - 32px));
+        max-width: none;
+        max-height: min(720px, calc(100% - 32px));
+        padding: 0;
+        overflow: auto;
+        border: 1px solid rgb(255 255 255 / 80%);
+        border-radius: 24px;
+        background: #fff8fa;
+        box-shadow: 0 28px 90px rgb(14 0 5 / 45%);
+        color: #382b37;
+      }
+
+      .pixel-dialog::backdrop {
+        background: rgb(28 3 13 / 76%);
+        backdrop-filter: blur(5px);
+      }
+
+      .pixel-game {
+        padding: clamp(22px, 6vw, 34px);
+      }
+
+      .pixel-game-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .pixel-game-header h2 {
+        margin: 0;
+        color: #c2255c;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 26px;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+
+      .pixel-close {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        flex: 0 0 auto;
+        place-items: center;
+        border: 1px solid #f1d8e0;
+        border-radius: 50%;
+        background: #fff;
+        color: #7a5264;
+        font: inherit;
+        font-size: 21px;
+      }
+
+      .pixel-face {
+        margin: 12px 0 2px;
+        font-size: 64px;
+        line-height: 1.2;
+        text-align: center;
+      }
+
+      .pixel-hearts {
+        min-height: 32px;
+        color: #c2255c;
+        font-size: 24px;
+        letter-spacing: 0.12em;
+        text-align: center;
+      }
+
+      .pixel-say {
+        min-height: 70px;
+        margin: 13px 0 16px;
+        padding: 16px;
+        border-radius: 16px 16px 16px 4px;
+        background: #fff;
+        box-shadow: 0 5px 18px rgb(100 38 65 / 7%);
+        color: #4a3b49;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .pixel-choices {
+        display: grid;
+        gap: 9px;
+      }
+
+      .pixel-choice {
+        width: 100%;
+        min-height: 46px;
+        padding: 10px 14px;
+        border: 1px solid #e9a9bc;
+        border-radius: 12px;
+        background: #fff;
+        color: #493542;
+        font: inherit;
+        font-size: 13px;
+        text-align: left;
+        transition: background 140ms ease, transform 140ms ease;
+      }
+
+      .pixel-choice:hover {
+        transform: translateY(-1px);
+        background: #fff0f4;
+      }
+
+      .reminders-panel {
+        margin-top: 18px;
+      }
+
+      .reminder-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .reminder {
+        padding: 15px;
+        border: 1px solid #f4e3e8;
+        border-radius: 15px;
+        background: #fff7f8;
+        color: #725465;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 15px;
+        line-height: 1.4;
+        text-align: center;
+      }
+
+      .demo-notice {
+        margin: 18px 0 0;
+        color: #f1c8d0;
+        font-size: 11px;
+        line-height: 1.6;
+        text-align: center;
+      }
+
+      @media (max-width: 850px) {
+        .page {
+          padding: 20px 20px 18px;
+        }
+
+        .top-note {
+          font-size: 12px;
+        }
+
+        .account-menu {
+          gap: 8px;
+          font-size: 11px;
+        }
+
+        .account-greeting {
+          max-width: 105px;
+        }
+
+        .login-layout {
+          max-width: 430px;
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        .welcome {
+          text-align: center;
+        }
+
+        .eyebrow {
+          margin-bottom: 12px;
+        }
+
+        .rotating-quote {
+          margin: 0 auto 18px;
+          font-size: clamp(42px, 11vw, 56px);
+        }
+
+        .love-note {
+          justify-content: center;
+        }
+
+        .card {
+          padding: 28px;
+        }
+
+        .mascot-stage {
+          min-height: 170px;
+        }
+
+        .mascot-stage::before {
+          width: 160px;
+        }
+
+        .bear-doll {
+          width: 145px;
+        }
+
+        main {
+          padding: 32px 0;
+        }
+
+        .dashboard-screen {
+          padding: 28px 0;
+        }
+
+        .dashboard-hero {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 14px;
+        }
+
+        .dashboard-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .top-note {
+          max-width: 130px;
+          text-align: right;
+        }
+
+        .account-greeting {
+          max-width: 74px;
+        }
+
+        .signout-button {
+          padding: 7px 10px;
+        }
+
+        .card {
+          padding: 24px 20px;
+        }
+
+        .mascot-stage {
+          min-height: 150px;
+        }
+
+        .bear-doll {
+          width: 128px;
+        }
+
+        .reminder-list {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+
+        .bear-doll,
+        .mascot-heart {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Heartspace home">
+          <span class="brand-mark" aria-hidden="true">♥</span>
+          <span>heartspace</span>
+        </a>
+        <p class="top-note" id="login-top-note">New around here? <a href="#signup">Join us</a></p>
+        <div class="account-menu" id="account-menu" hidden>
+          <span class="account-greeting">Welcome, <strong id="account-name">sweetheart</strong></span>
+          <button class="signout-button" id="signout-button" type="button">Sign out</button>
+        </div>
+      </header>
+
+      <main id="login-screen">
+        <div class="login-layout">
+          <section class="welcome" aria-labelledby="rotating-quote">
+            <p class="eyebrow">Your happy place</p>
+            <h1 class="rotating-quote" id="rotating-quote" aria-live="polite">Stay a while, sweetheart.</h1>
+            <div class="love-note">
+              <div class="avatar-stack" aria-hidden="true">
+                <span class="avatar">🌷</span>
+                <span class="avatar">☀️</span>
+                <span class="avatar">🍓</span>
+              </div>
+              <span><strong>A softer space</strong> to come back to.</span>
+            </div>
+          </section>
+
+          <div class="mascot-stage" aria-hidden="true">
+            <span class="mascot-heart mascot-heart-one">♥</span>
+            <span class="mascot-heart mascot-heart-two">♥</span>
+            <svg class="bear-doll" viewBox="0 0 120 140">
+              <defs>
+                <linearGradient id="bear-fur" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ffdbe5" />
+                  <stop offset="0.52" stop-color="#f3a8bc" />
+                  <stop offset="1" stop-color="#df7895" />
+                </linearGradient>
+                <linearGradient id="bear-cream" x1="0" y1="0" x2="0.8" y2="1">
+                  <stop offset="0" stop-color="#fffefa" />
+                  <stop offset="1" stop-color="#f5e3e9" />
+                </linearGradient>
+                <linearGradient id="bear-ribbon" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ff6b78" />
+                  <stop offset="1" stop-color="#c92343" />
+                </linearGradient>
+                <radialGradient id="bear-fur-shine" cx="35%" cy="22%" r="78%">
+                  <stop offset="0" stop-color="#fff" stop-opacity="0.7" />
+                  <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <ellipse cx="60" cy="103" rx="35" ry="29" fill="url(#bear-fur)" stroke="#cc6f8b" stroke-width="2" />
+              <ellipse cx="39" cy="124" rx="18" ry="12" fill="url(#bear-fur)" stroke="#cc6f8b" stroke-width="2" />
+              <ellipse cx="81" cy="124" rx="18" ry="12" fill="url(#bear-fur)" stroke="#cc6f8b" stroke-width="2" />
+              <ellipse cx="60" cy="103" rx="21" ry="23" fill="url(#bear-cream)" stroke="#e9c9d3" stroke-width="1" />
+              <path d="M60 96c-6-7-14 2 0 11 14-9 6-18 0-11Z" fill="#e66d83" />
+              <ellipse cx="31" cy="88" rx="12" ry="23" transform="rotate(-34 31 88)" fill="url(#bear-fur)" stroke="#cc6f8b" stroke-width="2" />
+              <ellipse cx="89" cy="88" rx="12" ry="23" transform="rotate(34 89 88)" fill="url(#bear-fur)" stroke="#cc6f8b" stroke-width="2" />
+              <circle cx="31" cy="34" r="19" fill="url(#bear-fur)" stroke="#cc6f8b" stroke-width="2" />
+              <circle cx="89" cy="34" r="19" fill="url(#bear-fur)" stroke="#cc6f8b" stroke-width="2" />
+              <circle cx="31" cy="34" r="10" fill="#f7b7c8" stroke="#e28aa4" stroke-width="1" />
+              <circle cx="89" cy="34" r="10" fill="#f7b7c8" stroke="#e28aa4" stroke-width="1" />
+              <circle cx="60" cy="51" r="38" fill="url(#bear-fur)" stroke="#cc6f8b" stroke-width="2.2" />
+              <ellipse cx="60" cy="52" rx="37" ry="36" fill="url(#bear-fur-shine)" />
+              <ellipse cx="60" cy="64" rx="25" ry="20" fill="url(#bear-cream)" stroke="#e8cbd4" stroke-width="1" />
+              <ellipse cx="43" cy="64" rx="5.5" ry="3" fill="#ee9caf" opacity="0.72" />
+              <ellipse cx="77" cy="64" rx="5.5" ry="3" fill="#ee9caf" opacity="0.72" />
+              <g class="bear-eyes">
+                <g class="bear-pupil">
+                  <ellipse cx="46" cy="53" rx="4.5" ry="5.5" fill="#49333d" />
+                  <circle cx="44.5" cy="51" r="1.5" fill="#fff" />
+                </g>
+                <g class="bear-pupil">
+                  <ellipse cx="74" cy="53" rx="4.5" ry="5.5" fill="#49333d" />
+                  <circle cx="72.5" cy="51" r="1.5" fill="#fff" />
+                </g>
+              </g>
+              <ellipse cx="60" cy="68" rx="10" ry="7" fill="#fff" />
+              <path d="M55 64c-3-4-8 2 0 7 8-5 3-11 0-7Z" fill="#9f526a" />
+              <path d="M60 70v5m0 0c-4 5-8 5-11 2m11-2c4 5 8 5 11 2" fill="none" stroke="#8f4b61" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M34 35c-6-9-17-11-19-4-2 6 7 11 16 9Z" fill="url(#bear-ribbon)" stroke="#b92340" stroke-width="1.5" />
+              <path d="M34 35c6-9 17-11 19-4 2 6-7 11-16 9Z" fill="url(#bear-ribbon)" stroke="#b92340" stroke-width="1.5" />
+              <path d="M31 37 25 50l12-8m-2-7 4 13 5-12" fill="url(#bear-ribbon)" stroke="#b92340" stroke-width="1.2" stroke-linejoin="round" />
+              <circle cx="34" cy="35" r="4" fill="#ff9aa9" stroke="#b92340" stroke-width="1.4" />
+              <circle cx="32.8" cy="33.8" r="1.1" fill="#fff0f2" />
+              <path d="M36 83c3 3 6 3 9 0m30 0c3 3 6 3 9 0" fill="none" stroke="#d77e98" stroke-width="1" stroke-linecap="round" opacity="0.75" />
+              <path d="M32 122c4-2 9-2 13 0m30 0c4-2 9-2 13 0" fill="none" stroke="#d77e98" stroke-width="1" stroke-linecap="round" opacity="0.75" />
+            </svg>
+          </div>
+
+          <section class="card" aria-labelledby="login-heading">
+            <h2 id="login-heading">Welcome back</h2>
+            <p class="card-intro">Sign in to pick up where your heart left off.</p>
+            <form id="login-form">
+              <div class="field">
+                <label for="email">Email address</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="password">Password</label>
+                <div class="input-wrap">
+                  <input
+                    class="password-input"
+                    id="password"
+                    name="password"
+                    type="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                  />
+                  <button class="toggle-password" id="toggle-password" type="button" aria-pressed="false">
+                    Show
+                  </button>
+                </div>
+              </div>
+              <div class="form-options">
+                <label class="remember">
+                  <input name="remember" type="checkbox" />
+                  <span>Remember me</span>
+                </label>
+                <a href="#forgot-password">Forgot password?</a>
+              </div>
+              <button class="submit-button" type="submit">Sign in with love <span aria-hidden="true">♥</span></button>
+              <p class="message" id="form-message" role="status" aria-live="polite"></p>
+            </form>
+            <p class="signup" id="signup">Don’t have an account? <a href="#signup">Create one</a></p>
+          </section>
+        </div>
+      </main>
+
+      <main class="dashboard-screen" id="dashboard-screen" tabindex="-1" hidden>
+        <div class="dashboard-content">
+          <section class="dashboard-hero" aria-labelledby="dashboard-title">
+            <div>
+              <p class="eyebrow">Your heartspace</p>
+              <h1 class="dashboard-title" id="dashboard-title">
+                Welcome home, <span id="dashboard-name">sweetheart</span>.
+              </h1>
+              <p class="dashboard-subtitle">A little space to slow down, feel good, and be kind to yourself.</p>
+            </div>
+            <p class="dashboard-date">A fresh start, just for you <span aria-hidden="true">♥</span></p>
+          </section>
+
+          <div class="dashboard-grid">
+            <section class="dashboard-panel" aria-labelledby="daily-note-heading">
+              <p class="panel-label">A note for today</p>
+              <h2 class="daily-quote" id="daily-note-heading">Stay a while, sweetheart.</h2>
+              <p class="panel-caption">Keep this close. You deserve a little kindness, especially from yourself.</p>
+            </section>
+
+            <section class="dashboard-panel" aria-labelledby="daily-pause-heading">
+              <p class="panel-label">Your daily pause</p>
+              <h2 id="daily-pause-heading">Make a little room for you.</h2>
+              <div class="task-list">
+                <label class="dashboard-task"><input type="checkbox" /> Take three slow breaths</label>
+                <label class="dashboard-task"><input type="checkbox" /> Notice one lovely little thing</label>
+                <label class="dashboard-task"><input type="checkbox" /> Say something kind to yourself</label>
+              </div>
+            </section>
+
+            <section class="dashboard-panel games-panel" aria-labelledby="games-heading">
+              <p class="panel-label"><span aria-hidden="true">💖</span> Games</p>
+              <h2 id="games-heading">Heart catcher</h2>
+              <p class="game-instructions">Catch as many hearts as you can before time runs out!</p>
+              <div class="game-stats">
+                <span>Score: <strong id="game-score">0</strong></span>
+                <span>Time: <strong id="game-time">15</strong>s</span>
+              </div>
+              <div class="game-arena" id="game-arena">
+                <p class="game-message" id="game-message" role="status" aria-live="polite">Ready when you are!</p>
+                <button class="game-heart" id="game-heart" type="button" aria-label="Catch the heart" hidden>💖</button>
+              </div>
+              <button class="submit-button game-start" id="game-start" type="button">Play game</button>
+              <div class="pixel-launch">
+                <h3>Win Pixel’s Heart</h3>
+                <p>Answer Pixel’s questions and see if you win their heart.</p>
+                <button class="submit-button" id="pixel-game-start" type="button">Play Pixel’s Heart 💖</button>
+              </div>
+            </section>
+          </div>
+
+          <section class="dashboard-panel reminders-panel" aria-labelledby="reminders-heading">
+            <p class="panel-label">A few gentle reminders</p>
+            <h2 id="reminders-heading">You deserve to...</h2>
+            <div class="reminder-list">
+              <div class="reminder">feel safe being yourself</div>
+              <div class="reminder">take up a little space</div>
+              <div class="reminder">begin again whenever you need</div>
+            </div>
+          </section>
+
+          <p class="demo-notice">
+            This is a front-end preview. Connect an authentication service to protect accounts and save personal data.
+          </p>
+        </div>
+      </main>
+
+      <dialog class="pixel-dialog" id="pixel-game-dialog" aria-labelledby="pixel-game-title">
+        <div class="pixel-game">
+          <header class="pixel-game-header">
+            <h2 id="pixel-game-title">Win Pixel’s Heart</h2>
+            <button class="pixel-close" id="pixel-game-close" type="button" aria-label="Close game">×</button>
+          </header>
+          <div class="pixel-face" id="pixel-face" aria-hidden="true"></div>
+          <div class="pixel-hearts" id="pixel-hearts" aria-label="Pixel’s affection score"></div>
+          <p class="pixel-say" id="pixel-say" aria-live="polite"></p>
+          <div class="pixel-choices" id="pixel-choices"></div>
+        </div>
+      </dialog>
+
+      <footer class="footer">
+        <span>Made with</span>
+        <span aria-label="love">♥</span>
+        <span>for your everyday.</span>
+      </footer>
+    </div>
+    <canvas class="cursor-trail" id="cursor-trail" aria-hidden="true"></canvas>
+
+    <script>
+      const passwordInput = document.querySelector("#password");
+      const togglePassword = document.querySelector("#toggle-password");
+      const loginForm = document.querySelector("#login-form");
+      const formMessage = document.querySelector("#form-message");
+      const rotatingQuote = document.querySelector("#rotating-quote");
+      const dashboardQuote = document.querySelector("#daily-note-heading");
+      const dashboardScreen = document.querySelector("#dashboard-screen");
+      const loginScreen = document.querySelector("#login-screen");
+      const loginTopNote = document.querySelector("#login-top-note");
+      const accountMenu = document.querySelector("#account-menu");
+      const accountName = document.querySelector("#account-name");
+      const dashboardName = document.querySelector("#dashboard-name");
+      const signoutButton = document.querySelector("#signout-button");
+      const gameStartButton = document.querySelector("#game-start");
+      const gameHeart = document.querySelector("#game-heart");
+      const gameMessage = document.querySelector("#game-message");
+      const gameScoreDisplay = document.querySelector("#game-score");
+      const gameTimeDisplay = document.querySelector("#game-time");
+      const pixelGameStart = document.querySelector("#pixel-game-start");
+      const pixelGameDialog = document.querySelector("#pixel-game-dialog");
+      const pixelGameClose = document.querySelector("#pixel-game-close");
+      const pixelFace = document.querySelector("#pixel-face");
+      const pixelHearts = document.querySelector("#pixel-hearts");
+      const pixelSay = document.querySelector("#pixel-say");
+      const pixelChoices = document.querySelector("#pixel-choices");
+      let gameTimer = null;
+      let gameScore = 0;
+      let gameTime = 15;
+      let gameActive = false;
+      let pixelTurn = 0;
+      let pixelScore = 0;
+      const pixelScenes = [
+        ["Oh, hi! I’m Pixel. I live in this computer. What brings you here?", [
+          ["I came to meet you", 2, "Me? Nobody ever says that!"],
+          ["Just checking my files", 0, "Oh. They’re... very nice files."],
+          ["I clicked by accident", 1, "A lucky accident, I hope."],
+        ]],
+        ["What should we do on our first date?", [
+          ["Watch the stars", 2, "I’ll turn my screen to night mode."],
+          ["Debug some code", 1, "Romantic, in a nerdy way."],
+          ["Close a few tabs", 0, "Including mine?"],
+        ]],
+        ["I froze for a second. Are you upset?", [
+          ["No, take your time", 2, "You’re so patient."],
+          ["Restart yourself", 0, "Ouch."],
+          ["Only a little", 1, "Honest. I like that."],
+        ]],
+        ["Last question. Will you come back tomorrow?", [
+          ["Of course I will", 2, "I’ll be waiting right here."],
+          ["Maybe", 1, "I can live with maybe."],
+          ["I’m getting a new laptop", 0, "Please take me with you!"],
+        ]],
+      ];
+      const quotes = [
+        "Stay a while, sweetheart.",
+        "Where soft hearts bloom.",
+        "Your heart is safe here.",
+      ];
+      const quoteStorageKey = "heartspace-last-quote";
+      let previousQuote = null;
+
+      try {
+        previousQuote = window.localStorage.getItem(quoteStorageKey);
+      } catch (error) {
+        console.warn("Could not read the previous quote; choosing one at random.", error);
+      }
+
+      const availableQuotes = quotes.filter((quote) => quote !== previousQuote);
+      const quote = availableQuotes[Math.floor(Math.random() * availableQuotes.length)];
+      rotatingQuote.textContent = quote;
+
+      try {
+        window.localStorage.setItem(quoteStorageKey, quote);
+      } catch (error) {
+        console.warn("Could not save the displayed quote for the next visit.", error);
+      }
+
+      const trailCanvas = document.querySelector("#cursor-trail");
+      const trailContext = trailCanvas.getContext("2d");
+      const finePointer = window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)");
+      const bearEyes = document.querySelector(".bear-eyes");
+      const bearPupils = document.querySelectorAll(".bear-pupil");
+      const trail = Array.from({ length: 9 }, () => ({ x: 0, y: 0 }));
+      const sparkles = [];
+      let pointer = { x: 0, y: 0 };
+      let trailStarted = false;
+      let lastMoveAt = 0;
+      let lastSparkleAt = 0;
+      let animationFrame = null;
+
+      window.addEventListener("pointermove", (event) => {
+        const eyes = bearEyes.getBoundingClientRect();
+        const horizontal = (event.clientX - (eyes.left + eyes.width / 2)) / (window.innerWidth / 2);
+        const vertical = (event.clientY - (eyes.top + eyes.height / 2)) / (window.innerHeight / 2);
+        const pupilX = Math.max(-1, Math.min(1, horizontal)) * 2.4;
+        const pupilY = Math.max(-1, Math.min(1, vertical)) * 2.4;
+
+        bearPupils.forEach((pupil) => {
+          pupil.style.transform = `translate(${pupilX}px, ${pupilY}px)`;
+        });
+      });
+
+      function resizeTrailCanvas() {
+        const pixelRatio = window.devicePixelRatio || 1;
+        trailCanvas.width = window.innerWidth * pixelRatio;
+        trailCanvas.height = window.innerHeight * pixelRatio;
+        trailContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      }
+
+      function drawCursorTrail() {
+        animationFrame = null;
+        trailContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        const now = performance.now();
+        const trailAge = now - lastMoveAt;
+        const trailOpacity = Math.max(0, 1 - Math.max(0, trailAge - 35) / 190);
+        trail[0].x += (pointer.x - trail[0].x) * 0.55;
+        trail[0].y += (pointer.y - trail[0].y) * 0.55;
+
+        for (let index = 1; index < trail.length; index += 1) {
+          trail[index].x += (trail[index - 1].x - trail[index].x) * 0.44;
+          trail[index].y += (trail[index - 1].y - trail[index].y) * 0.44;
+        }
+
+        if (trailOpacity > 0) {
+          const gradient = trailContext.createLinearGradient(
+            trail[0].x,
+            trail[0].y,
+            trail[trail.length - 1].x,
+            trail[trail.length - 1].y,
+          );
+          gradient.addColorStop(0, "rgba(230, 109, 131, 0.34)");
+          gradient.addColorStop(0.45, "rgba(238, 131, 157, 0.22)");
+          gradient.addColorStop(1, "rgba(249, 151, 184, 0.02)");
+
+          trailContext.beginPath();
+          trailContext.moveTo(trail[0].x, trail[0].y);
+          for (let index = 1; index < trail.length - 1; index += 1) {
+            const midpointX = (trail[index].x + trail[index + 1].x) / 2;
+            const midpointY = (trail[index].y + trail[index + 1].y) / 2;
+            trailContext.quadraticCurveTo(trail[index].x, trail[index].y, midpointX, midpointY);
+          }
+          trailContext.lineTo(trail[trail.length - 1].x, trail[trail.length - 1].y);
+          trailContext.globalAlpha = trailOpacity;
+          trailContext.strokeStyle = gradient;
+          trailContext.lineWidth = 32;
+          trailContext.lineCap = "round";
+          trailContext.lineJoin = "round";
+          trailContext.shadowColor = "rgba(230, 109, 131, 0.32)";
+          trailContext.shadowBlur = 20;
+          trailContext.stroke();
+
+          const shine = trailContext.createLinearGradient(
+            trail[0].x,
+            trail[0].y,
+            trail[trail.length - 1].x,
+            trail[trail.length - 1].y,
+          );
+          shine.addColorStop(0, "rgba(255, 255, 255, 0.56)");
+          shine.addColorStop(0.55, "rgba(255, 255, 255, 0.2)");
+          shine.addColorStop(1, "rgba(255, 255, 255, 0)");
+          trailContext.shadowBlur = 0;
+          trailContext.strokeStyle = shine;
+          trailContext.lineWidth = 4;
+          trailContext.stroke();
+        }
+
+        trailContext.globalAlpha = 1;
+        trailContext.shadowBlur = 0;
+        for (let index = sparkles.length - 1; index >= 0; index -= 1) {
+          const sparkle = sparkles[index];
+          const sparkleAge = now - sparkle.born;
+          if (sparkleAge >= sparkle.duration) {
+            sparkles.splice(index, 1);
+            continue;
+          }
+
+          const fade = 1 - sparkleAge / sparkle.duration;
+          const twinkle = 0.45 + Math.abs(Math.sin(sparkleAge / 35)) * 0.55;
+          const radius = sparkle.size;
+          trailContext.save();
+          trailContext.translate(sparkle.x, sparkle.y);
+          trailContext.rotate(sparkle.rotation);
+          trailContext.globalAlpha = fade * twinkle;
+          trailContext.fillStyle = "#fff";
+          trailContext.shadowColor = "#f28ba3";
+          trailContext.shadowBlur = 8;
+          trailContext.beginPath();
+          trailContext.moveTo(0, -radius * 2);
+          trailContext.lineTo(radius * 0.35, -radius * 0.35);
+          trailContext.lineTo(radius * 2, 0);
+          trailContext.lineTo(radius * 0.35, radius * 0.35);
+          trailContext.lineTo(0, radius * 2);
+          trailContext.lineTo(-radius * 0.35, radius * 0.35);
+          trailContext.lineTo(-radius * 2, 0);
+          trailContext.lineTo(-radius * 0.35, -radius * 0.35);
+          trailContext.closePath();
+          trailContext.fill();
+          trailContext.restore();
+        }
+
+        if (trailAge < 225 || sparkles.length > 0) {
+          animationFrame = window.requestAnimationFrame(drawCursorTrail);
+        }
+      }
+
+      if (trailContext && finePointer.matches) {
+        resizeTrailCanvas();
+        window.addEventListener("resize", resizeTrailCanvas);
+        window.addEventListener("pointermove", (event) => {
+          const now = performance.now();
+          const distance = Math.hypot(event.clientX - pointer.x, event.clientY - pointer.y);
+          if (!trailStarted || now - lastMoveAt > 225) {
+            trail.forEach((point) => Object.assign(point, { x: event.clientX, y: event.clientY }));
+            trailStarted = true;
+          }
+
+          pointer = { x: event.clientX, y: event.clientY };
+          lastMoveAt = now;
+
+          if (distance > 5 && now - lastSparkleAt > 18) {
+            sparkles.push({
+              x: event.clientX + (Math.random() - 0.5) * 18,
+              y: event.clientY + (Math.random() - 0.5) * 18,
+              size: 1.3 + Math.random() * 1.5,
+              rotation: Math.random() * Math.PI,
+              born: now,
+              duration: 180 + Math.random() * 100,
+            });
+            lastSparkleAt = now;
+          }
+
+          if (animationFrame === null) {
+            animationFrame = window.requestAnimationFrame(drawCursorTrail);
+          }
+        });
+        window.addEventListener("pointerleave", () => {
+          if (animationFrame !== null) {
+            window.cancelAnimationFrame(animationFrame);
+          }
+          trailContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          sparkles.length = 0;
+          trailStarted = false;
+          animationFrame = null;
+        });
+      }
+
+      togglePassword.addEventListener("click", () => {
+        const isVisible = passwordInput.type === "text";
+        passwordInput.type = isVisible ? "password" : "text";
+        togglePassword.textContent = isVisible ? "Show" : "Hide";
+        togglePassword.setAttribute("aria-pressed", String(!isVisible));
+      });
+
+      loginForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const email = new FormData(loginForm).get("email").toString();
+        const displayName = email
+          .split("@")[0]
+          .split(/[._-]+/)
+          .filter(Boolean)
+          .map((part) => part[0].toUpperCase() + part.slice(1))
+          .join(" ") || "Sweetheart";
+
+        accountName.textContent = displayName;
+        dashboardName.textContent = displayName;
+        dashboardQuote.textContent = quote;
+        loginTopNote.hidden = true;
+        accountMenu.hidden = false;
+        loginScreen.hidden = true;
+        dashboardScreen.hidden = false;
+        dashboardScreen.focus();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      signoutButton.addEventListener("click", () => {
+        if (gameTimer !== null) {
+          window.clearInterval(gameTimer);
+          gameTimer = null;
+        }
+        gameActive = false;
+        gameHeart.hidden = true;
+        gameScore = 0;
+        gameTime = 15;
+        gameScoreDisplay.textContent = "0";
+        gameTimeDisplay.textContent = "15";
+        gameMessage.textContent = "Ready when you are!";
+        gameMessage.hidden = false;
+        gameStartButton.textContent = "Play game";
+        dashboardScreen.hidden = true;
+        loginScreen.hidden = false;
+        loginTopNote.hidden = false;
+        accountMenu.hidden = true;
+        loginForm.reset();
+        togglePassword.textContent = "Show";
+        togglePassword.setAttribute("aria-pressed", "false");
+        formMessage.textContent = "";
+        document.querySelector("#email").focus();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      function moveGameHeart() {
+        gameHeart.style.left = `${12 + Math.random() * 76}%`;
+        gameHeart.style.top = `${18 + Math.random() * 64}%`;
+      }
+
+      function endHeartGame() {
+        gameActive = false;
+        gameTimer = null;
+        gameHeart.hidden = true;
+        gameMessage.textContent = `Time is up! You caught ${gameScore} ${gameScore === 1 ? "heart" : "hearts"}.`;
+        gameMessage.hidden = false;
+        gameStartButton.textContent = "Play again";
+      }
+
+      gameStartButton.addEventListener("click", () => {
+        if (gameTimer !== null) {
+          window.clearInterval(gameTimer);
+        }
+        gameScore = 0;
+        gameTime = 15;
+        gameActive = true;
+        gameScoreDisplay.textContent = "0";
+        gameTimeDisplay.textContent = "15";
+        gameMessage.hidden = true;
+        gameHeart.hidden = false;
+        gameStartButton.textContent = "Restart";
+        moveGameHeart();
+
+        gameTimer = window.setInterval(() => {
+          gameTime -= 1;
+          gameTimeDisplay.textContent = String(gameTime);
+          if (gameTime <= 0) {
+            window.clearInterval(gameTimer);
+            endHeartGame();
+          }
+        }, 1000);
+      });
+
+      gameHeart.addEventListener("click", () => {
+        if (!gameActive) return;
+        gameScore += 1;
+        gameScoreDisplay.textContent = String(gameScore);
+        moveGameHeart();
+      });
+
+      function showPixelScene(face, text, buttons) {
+        pixelFace.textContent = face;
+        pixelSay.textContent = text;
+        pixelHearts.textContent = "♥".repeat(pixelScore) + "♡".repeat(8 - pixelScore);
+        pixelHearts.setAttribute("aria-label", `Pixel’s affection score: ${pixelScore} out of 8 hearts`);
+        pixelChoices.replaceChildren(...buttons.map(([label, action]) => {
+          const button = document.createElement("button");
+          button.className = "pixel-choice";
+          button.type = "button";
+          button.textContent = label;
+          button.addEventListener("click", action);
+          return button;
+        }));
+      }
+
+      function askPixel() {
+        const [line, answers] = pixelScenes[pixelTurn];
+        const shuffledAnswers = [...answers];
+        for (let index = shuffledAnswers.length - 1; index > 0; index -= 1) {
+          const randomIndex = Math.floor(Math.random() * (index + 1));
+          [shuffledAnswers[index], shuffledAnswers[randomIndex]] = [shuffledAnswers[randomIndex], shuffledAnswers[index]];
+        }
+        showPixelScene("🖥️", line, shuffledAnswers.map(([label, points, reply]) => [
+          label,
+          () => {
+            pixelScore += points;
+            pixelTurn += 1;
+            showPixelScene(["😢", "🙂", "🥰"][points], reply, [
+              ["Continue", pixelTurn < pixelScenes.length ? askPixel : finishPixel],
+            ]);
+          },
+        ]));
+      }
+
+      function finishPixel() {
+        const [face, text] = pixelScore >= 7
+          ? ["💖", "I think I love you. You win my heart!"]
+          : pixelScore >= 4
+            ? ["😊", "I like you. Shall we try a second date?"]
+            : ["💔", "Maybe we’re better as friends."];
+        showPixelScene(face, text, [["Play again", startPixelGame]]);
+      }
+
+      function startPixelGame() {
+        pixelTurn = 0;
+        pixelScore = 0;
+        askPixel();
+      }
+
+      pixelGameStart.addEventListener("click", () => {
+        startPixelGame();
+        pixelGameDialog.showModal();
+      });
+
+      pixelGameClose.addEventListener("click", () => {
+        pixelGameDialog.close();
+      });
+    </script>
+  </body>
+</html>
