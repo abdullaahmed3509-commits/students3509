@@ -554,7 +554,7 @@
 
       .dashboard-grid {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 18px;
       }
 
@@ -692,6 +692,155 @@
 
       .game-start {
         margin-top: 14px;
+      }
+
+      .mood-options {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .mood-button {
+        min-height: 68px;
+        border: 1px solid #eddde3;
+        border-radius: 14px;
+        background: #fffafd;
+        color: #5d4a57;
+        font: inherit;
+        transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+      }
+
+      .mood-button span {
+        display: block;
+        font-size: 26px;
+        line-height: 1.25;
+      }
+
+      .mood-button:hover,
+      .mood-button.is-selected {
+        transform: translateY(-2px);
+        border-color: #e48ba0;
+        background: #fff0f4;
+      }
+
+      .mood-message,
+      .breathing-message,
+      .streak-message,
+      .journal-message,
+      .memory-message {
+        min-height: 18px;
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .breathing-orb {
+        display: grid;
+        width: 112px;
+        height: 112px;
+        margin: 4px auto 14px;
+        place-items: center;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #fff, #ffc7d4 72%, #ed98ad);
+        box-shadow: 0 12px 30px rgb(202 82 106 / 22%);
+        color: #7a3e54;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 18px;
+        transition: transform 4s ease-in-out;
+      }
+
+      .breathing-orb.is-inhaling {
+        transform: scale(1.18);
+      }
+
+      .breathing-orb.is-exhaling {
+        transform: scale(0.82);
+      }
+
+      .breathing-controls,
+      .journal-actions,
+      .memory-controls {
+        display: flex;
+        gap: 8px;
+      }
+
+      .breathing-controls .submit-button,
+      .memory-controls .submit-button,
+      .journal-actions .submit-button {
+        margin: 0;
+      }
+
+      .streak-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .streak-flame {
+        display: grid;
+        width: 72px;
+        height: 72px;
+        flex: 0 0 auto;
+        place-items: center;
+        border-radius: 50%;
+        background: #fff1f4;
+        font-size: 38px;
+      }
+
+      .streak-count {
+        margin: 0;
+        color: #5d2c3e;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 28px;
+      }
+
+      .memory-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+
+      .memory-card {
+        aspect-ratio: 1;
+        border: 1px solid #efcbd5;
+        border-radius: 12px;
+        background: #fff1f4;
+        color: transparent;
+        font-size: 24px;
+        transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+      }
+
+      .memory-card.is-flipped,
+      .memory-card.is-matched {
+        transform: rotateY(180deg);
+        background: #fff;
+        color: #493542;
+      }
+
+      .memory-card.is-matched {
+        border-color: #c7ddb5;
+        background: #f3faef;
+      }
+
+      .journal-text {
+        width: 100%;
+        min-height: 112px;
+        resize: vertical;
+        padding: 12px;
+        border: 1px solid #eddde3;
+        border-radius: 12px;
+        outline: none;
+        background: #fffafd;
+        color: #493542;
+        font: inherit;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .journal-text:focus {
+        border-color: #e990a0;
+        box-shadow: 0 0 0 3px rgb(230 109 131 / 13%);
       }
 
       .pixel-launch {
@@ -1130,10 +1279,69 @@
               <p class="panel-label">Your daily pause</p>
               <h2 id="daily-pause-heading">Make a little room for you.</h2>
               <div class="task-list">
-                <label class="dashboard-task"><input type="checkbox" /> Take three slow breaths</label>
-                <label class="dashboard-task"><input type="checkbox" /> Notice one lovely little thing</label>
-                <label class="dashboard-task"><input type="checkbox" /> Say something kind to yourself</label>
+                <label class="dashboard-task"><input class="daily-task" type="checkbox" /> Take three slow breaths</label>
+                <label class="dashboard-task"><input class="daily-task" type="checkbox" /> Notice one lovely little thing</label>
+                <label class="dashboard-task"><input class="daily-task" type="checkbox" /> Say something kind to yourself</label>
               </div>
+              <p class="streak-message" id="daily-task-message" role="status" aria-live="polite"></p>
+            </section>
+
+            <section class="dashboard-panel" aria-labelledby="mood-heading">
+              <p class="panel-label">Mood check-in 🌷</p>
+              <h2 id="mood-heading">How does your heart feel?</h2>
+              <div class="mood-options" id="mood-options" aria-label="Choose today's mood">
+                <button class="mood-button" type="button" data-mood="Sunny"><span>😊</span>Sunny</button>
+                <button class="mood-button" type="button" data-mood="Calm"><span>😌</span>Calm</button>
+                <button class="mood-button" type="button" data-mood="Tender"><span>🥺</span>Tender</button>
+                <button class="mood-button" type="button" data-mood="Low"><span>🌧️</span>Low</button>
+              </div>
+              <p class="mood-message" id="mood-message" role="status" aria-live="polite"></p>
+            </section>
+
+            <section class="dashboard-panel" aria-labelledby="breathing-heading">
+              <p class="panel-label">Breathing space 🌬️</p>
+              <h2 id="breathing-heading">Take a soft pause</h2>
+              <div class="breathing-orb" id="breathing-orb" aria-live="polite">Ready</div>
+              <div class="breathing-controls">
+                <button class="submit-button" id="breathing-start" type="button">Start 1 minute</button>
+                <button class="submit-button" id="breathing-stop" type="button" hidden>Stop</button>
+              </div>
+              <p class="breathing-message" id="breathing-message" role="status" aria-live="polite"></p>
+            </section>
+
+            <section class="dashboard-panel" aria-labelledby="streak-heading">
+              <p class="panel-label">Your gentle streak 🔥</p>
+              <h2 id="streak-heading">Little steps count</h2>
+              <div class="streak-row">
+                <div class="streak-flame" aria-hidden="true">🌸</div>
+                <div>
+                  <p class="streak-count"><strong id="streak-count">0</strong> day streak</p>
+                  <p class="panel-caption" id="streak-caption">Complete today’s pause to begin.</p>
+                </div>
+              </div>
+              <p class="streak-message" id="streak-message" role="status" aria-live="polite"></p>
+            </section>
+
+            <section class="dashboard-panel" aria-labelledby="memory-heading">
+              <p class="panel-label">Memory garden 🦋</p>
+              <h2 id="memory-heading">Match the little joys</h2>
+              <div class="memory-grid" id="memory-grid" aria-label="Emoji memory game"></div>
+              <div class="memory-controls">
+                <button class="submit-button" id="memory-start" type="button">Start game</button>
+              </div>
+              <p class="memory-message" id="memory-message" role="status" aria-live="polite">Find all six matching pairs.</p>
+            </section>
+
+            <section class="dashboard-panel" aria-labelledby="journal-heading">
+              <p class="panel-label">Tiny journal 📖</p>
+              <h2 id="journal-heading">What is on your mind?</h2>
+              <label for="journal-text" hidden>Daily journal entry</label>
+              <textarea class="journal-text" id="journal-text" maxlength="1000" placeholder="Write a little note to yourself..."></textarea>
+              <div class="journal-actions">
+                <button class="submit-button" id="journal-save" type="button">Save note 🌷</button>
+                <button class="submit-button" id="journal-clear" type="button">Clear</button>
+              </div>
+              <p class="journal-message" id="journal-message" role="status" aria-live="polite"></p>
             </section>
 
             <section class="dashboard-panel games-panel" aria-labelledby="games-heading">
@@ -1220,12 +1428,34 @@
       const pixelHearts = document.querySelector("#pixel-hearts");
       const pixelSay = document.querySelector("#pixel-say");
       const pixelChoices = document.querySelector("#pixel-choices");
+      const moodButtons = document.querySelectorAll(".mood-button");
+      const moodMessage = document.querySelector("#mood-message");
+      const breathingOrb = document.querySelector("#breathing-orb");
+      const breathingStart = document.querySelector("#breathing-start");
+      const breathingStop = document.querySelector("#breathing-stop");
+      const breathingMessage = document.querySelector("#breathing-message");
+      const dailyTasks = document.querySelectorAll(".daily-task");
+      const dailyTaskMessage = document.querySelector("#daily-task-message");
+      const streakCount = document.querySelector("#streak-count");
+      const streakCaption = document.querySelector("#streak-caption");
+      const streakMessage = document.querySelector("#streak-message");
+      const memoryGrid = document.querySelector("#memory-grid");
+      const memoryStart = document.querySelector("#memory-start");
+      const memoryMessage = document.querySelector("#memory-message");
+      const journalText = document.querySelector("#journal-text");
+      const journalSave = document.querySelector("#journal-save");
+      const journalClear = document.querySelector("#journal-clear");
+      const journalMessage = document.querySelector("#journal-message");
       let gameTimer = null;
       let gameScore = 0;
       let gameTime = 15;
       let gameActive = false;
       let pixelTurn = 0;
       let pixelScore = 0;
+      let breathingTimer = null;
+      let breathingSeconds = 60;
+      let memoryLocked = false;
+      let memoryMatches = 0;
       const pixelScenes = [
         ["Oh, hi! I’m Pixel. I live in this computer. What brings you here?", [
           ["I came to meet you", 2, "Me? Nobody ever says that!"],
@@ -1271,6 +1501,249 @@
       } catch (error) {
         console.warn("Could not save the displayed quote for the next visit.", error);
       }
+
+      function readStoredValue(key, fallback = null) {
+        try {
+          const value = window.localStorage.getItem(key);
+          return value === null ? fallback : JSON.parse(value);
+        } catch (error) {
+          console.warn(`Could not read ${key}.`, error);
+          return fallback;
+        }
+      }
+
+      function saveStoredValue(key, value) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        } catch (error) {
+          console.warn(`Could not save ${key}.`, error);
+          return false;
+        }
+      }
+
+      function getLocalDate(date = new Date()) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+      }
+
+      function getYesterdayDate() {
+        const yesterday = new Date();
+        yesterday.setDate(yesterday.getDate() - 1);
+        return getLocalDate(yesterday);
+      }
+
+      let streakData = readStoredValue("heartspace-streak", { count: 0, lastDate: null });
+      if (!streakData || typeof streakData.count !== "number") {
+        streakData = { count: 0, lastDate: null };
+      }
+
+      function updateStreakDisplay() {
+        streakCount.textContent = String(streakData.count);
+        if (streakData.lastDate === getLocalDate()) {
+          streakCaption.textContent = "Your gentle pause is complete for today.";
+        } else if (streakData.count > 0) {
+          streakCaption.textContent = "Come back today to keep your flower blooming.";
+        } else {
+          streakCaption.textContent = "Complete today’s pause to begin.";
+        }
+      }
+
+      function updateTaskProgress() {
+        const completed = [...dailyTasks].filter((task) => task.checked).length;
+        dailyTaskMessage.textContent = completed === 0
+          ? "Your pause can begin with one tiny step."
+          : `${completed} of ${dailyTasks.length} gentle steps complete.`;
+
+        if (completed === dailyTasks.length) {
+          const today = getLocalDate();
+          if (streakData.lastDate !== today) {
+            streakData.count = streakData.lastDate === getYesterdayDate()
+              ? streakData.count + 1
+              : 1;
+            streakData.lastDate = today;
+            saveStoredValue("heartspace-streak", streakData);
+            streakMessage.textContent = "Today counts. Your little streak is blooming! 🌸";
+          }
+        }
+
+        saveStoredValue("heartspace-daily-tasks", [...dailyTasks].map((task) => task.checked));
+        updateStreakDisplay();
+      }
+
+      const savedTasks = readStoredValue("heartspace-daily-tasks", null);
+      if (Array.isArray(savedTasks) && savedTasks.length === dailyTasks.length) {
+        dailyTasks.forEach((task, index) => {
+          task.checked = Boolean(savedTasks[index]);
+        });
+      }
+      dailyTasks.forEach((task) => task.addEventListener("change", updateTaskProgress));
+      updateTaskProgress();
+      updateStreakDisplay();
+
+      moodButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          moodButtons.forEach((item) => item.classList.remove("is-selected"));
+          button.classList.add("is-selected");
+          const mood = button.dataset.mood;
+          saveStoredValue("heartspace-mood", { date: getLocalDate(), mood });
+          moodMessage.textContent = `${button.querySelector("span").textContent} ${mood} is welcome here.`;
+        });
+      });
+
+      const savedMood = readStoredValue("heartspace-mood", null);
+      if (savedMood && savedMood.date === getLocalDate()) {
+        const savedButton = [...moodButtons].find((button) => button.dataset.mood === savedMood.mood);
+        if (savedButton) {
+          savedButton.classList.add("is-selected");
+          moodMessage.textContent = `Today, your heart feels ${savedMood.mood.toLowerCase()}.`;
+        }
+      }
+
+      journalText.value = readStoredValue("heartspace-journal", "") || "";
+
+      journalSave.addEventListener("click", () => {
+        if (!journalText.value.trim()) {
+          journalMessage.textContent = "Write a small thought before saving. 💭";
+          journalText.focus();
+          return;
+        }
+        const saved = saveStoredValue("heartspace-journal", journalText.value.trim());
+        journalMessage.textContent = saved
+          ? "Your note is saved for your next visit. 💗"
+          : "This browser could not save the note.";
+      });
+
+      journalClear.addEventListener("click", () => {
+        saveStoredValue("heartspace-journal", "");
+        journalText.value = "";
+        journalMessage.textContent = "A clean page, whenever you need one. 🌸";
+        journalText.focus();
+      });
+
+      function stopBreathing(showMessage = true) {
+        if (breathingTimer !== null) {
+          window.clearInterval(breathingTimer);
+          breathingTimer = null;
+        }
+        breathingOrb.classList.remove("is-inhaling", "is-exhaling");
+        breathingOrb.textContent = "Ready";
+        breathingStart.hidden = false;
+        breathingStop.hidden = true;
+        if (showMessage) {
+          breathingMessage.textContent = "Any one quiet breath still counts. 🌸";
+        }
+      }
+
+      breathingStart.addEventListener("click", () => {
+        if (breathingTimer !== null) {
+          window.clearInterval(breathingTimer);
+        }
+        breathingSeconds = 60;
+        let elapsed = 0;
+        breathingStart.hidden = true;
+        breathingStop.hidden = false;
+        breathingMessage.textContent = "Follow the soft circle.";
+
+        const updateBreathingPhase = () => {
+          const phasePosition = elapsed % 10;
+          breathingOrb.classList.remove("is-inhaling", "is-exhaling");
+          if (phasePosition < 4) {
+            breathingOrb.classList.add("is-inhaling");
+            breathingOrb.textContent = "Inhale";
+          } else if (phasePosition < 6) {
+            breathingOrb.textContent = "Hold";
+          } else {
+            breathingOrb.classList.add("is-exhaling");
+            breathingOrb.textContent = "Exhale";
+          }
+        };
+
+        updateBreathingPhase();
+        breathingTimer = window.setInterval(() => {
+          elapsed += 1;
+          breathingSeconds -= 1;
+          if (breathingSeconds <= 0) {
+            window.clearInterval(breathingTimer);
+            breathingTimer = null;
+            breathingOrb.classList.remove("is-inhaling", "is-exhaling");
+            breathingOrb.textContent = "Done";
+            breathingStart.hidden = false;
+            breathingStop.hidden = true;
+            breathingStart.textContent = "Breathe again";
+            breathingMessage.textContent = "Beautiful. One minute of kindness for yourself. 💗";
+            return;
+          }
+          updateBreathingPhase();
+        }, 1000);
+      });
+
+      breathingStop.addEventListener("click", () => stopBreathing());
+
+      function startMemoryGame() {
+        const pairs = ["🌷", "🦋", "🍓", "🌙", "🐻", "💗"];
+        const cards = [...pairs, ...pairs];
+        for (let index = cards.length - 1; index > 0; index -= 1) {
+          const randomIndex = Math.floor(Math.random() * (index + 1));
+          [cards[index], cards[randomIndex]] = [cards[randomIndex], cards[index]];
+        }
+
+        memoryLocked = false;
+        memoryMatches = 0;
+        memoryMessage.textContent = "Find all six matching pairs.";
+        memoryStart.textContent = "Restart game";
+        memoryGrid.replaceChildren();
+
+        cards.forEach((emoji) => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "memory-card";
+          card.textContent = emoji;
+          card.dataset.emoji = emoji;
+          card.setAttribute("aria-label", "Hidden memory card");
+
+          card.addEventListener("click", () => {
+            if (memoryLocked || card.classList.contains("is-flipped") || card.classList.contains("is-matched")) {
+              return;
+            }
+
+            card.classList.add("is-flipped");
+            card.setAttribute("aria-label", `Card: ${emoji}`);
+            const flippedCards = [...memoryGrid.querySelectorAll(".memory-card.is-flipped")];
+
+            if (flippedCards.length === 2) {
+              memoryLocked = true;
+              if (flippedCards[0].dataset.emoji === flippedCards[1].dataset.emoji) {
+                flippedCards.forEach((matchedCard) => {
+                  matchedCard.classList.remove("is-flipped");
+                  matchedCard.classList.add("is-matched");
+                  matchedCard.setAttribute("aria-label", `Matched ${matchedCard.dataset.emoji}`);
+                });
+                memoryMatches += 1;
+                memoryLocked = false;
+                memoryMessage.textContent = memoryMatches === 6
+                  ? "You found every pair! Your garden is glowing. 🦋"
+                  : `${memoryMatches} of 6 pairs found.`;
+              } else {
+                memoryMessage.textContent = "Almost — try those two again.";
+                window.setTimeout(() => {
+                  flippedCards.forEach((hiddenCard) => {
+                    hiddenCard.classList.remove("is-flipped");
+                    hiddenCard.setAttribute("aria-label", "Hidden memory card");
+                  });
+                  memoryLocked = false;
+                }, 650);
+              }
+            }
+          });
+
+          memoryGrid.appendChild(card);
+        });
+      }
+
+      memoryStart.addEventListener("click", startMemoryGame);
 
       const trailCanvas = document.querySelector("#cursor-trail");
       const trailContext = trailCanvas.getContext("2d");
@@ -1468,6 +1941,7 @@
           window.clearInterval(gameTimer);
           gameTimer = null;
         }
+        stopBreathing(false);
         gameActive = false;
         gameHeart.hidden = true;
         gameScore = 0;
