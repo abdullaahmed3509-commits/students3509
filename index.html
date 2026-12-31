@@ -451,6 +451,23 @@
         box-shadow: 0 11px 22px rgb(217 94 121 / 29%);
       }
 
+      .submit-button:active,
+      .signout-button:active,
+      .toggle-password:active,
+      .pixel-choice:active,
+      .pixel-close:active {
+        transform: translateY(1px);
+      }
+
+      .submit-button:disabled,
+      .signout-button:disabled,
+      .toggle-password:disabled,
+      .pixel-choice:disabled,
+      .pixel-close:disabled {
+        cursor: not-allowed;
+        opacity: 0.55;
+      }
+
       .submit-button:focus-visible,
       .toggle-password:focus-visible,
       a:focus-visible,
@@ -950,6 +967,17 @@
         .mascot-heart {
           animation: none;
         }
+
+        .cursor-trail {
+          display: none;
+        }
+
+        body,
+        button,
+        a,
+        input {
+          cursor: auto;
+        }
       }
     </style>
   </head>
@@ -1058,7 +1086,7 @@
                     autocomplete="current-password"
                     required
                   />
-                  <button class="toggle-password" id="toggle-password" type="button" aria-pressed="false">
+                  <button class="toggle-password" id="toggle-password" type="button" aria-label="Show password" aria-pressed="false">
                     Show
                   </button>
                 </div>
@@ -1068,12 +1096,12 @@
                   <input name="remember" type="checkbox" />
                   <span>Remember me</span>
                 </label>
-                <a href="#forgot-password">Forgot password?</a>
+                <a id="forgot-password-link" href="#forgot-password">Forgot password?</a>
               </div>
               <button class="submit-button" type="submit">Sign in with love <span aria-hidden="true">♥</span></button>
               <p class="message" id="form-message" role="status" aria-live="polite"></p>
             </form>
-            <p class="signup" id="signup">Don’t have an account? <a href="#signup">Create one</a></p>
+            <p class="signup" id="signup">Don’t have an account? <a id="signup-link" href="#signup">Create one</a></p>
           </section>
         </div>
       </main>
@@ -1397,11 +1425,25 @@
         const isVisible = passwordInput.type === "text";
         passwordInput.type = isVisible ? "password" : "text";
         togglePassword.textContent = isVisible ? "Show" : "Hide";
+        togglePassword.setAttribute("aria-label", isVisible ? "Show password" : "Hide password");
         togglePassword.setAttribute("aria-pressed", String(!isVisible));
+      });
+
+      document.querySelector("#forgot-password-link").addEventListener("click", (event) => {
+        event.preventDefault();
+        formMessage.textContent = "Password recovery requires a connected authentication service.";
+        document.querySelector("#email").focus();
+      });
+
+      document.querySelector("#signup-link").addEventListener("click", (event) => {
+        event.preventDefault();
+        formMessage.textContent = "Account creation requires a connected authentication service.";
+        document.querySelector("#email").focus();
       });
 
       loginForm.addEventListener("submit", (event) => {
         event.preventDefault();
+        formMessage.textContent = "";
         const email = new FormData(loginForm).get("email").toString();
         const displayName = email
           .split("@")[0]
@@ -1440,7 +1482,9 @@
         loginTopNote.hidden = false;
         accountMenu.hidden = true;
         loginForm.reset();
+        passwordInput.type = "password";
         togglePassword.textContent = "Show";
+        togglePassword.setAttribute("aria-label", "Show password");
         togglePassword.setAttribute("aria-pressed", "false");
         formMessage.textContent = "";
         document.querySelector("#email").focus();
