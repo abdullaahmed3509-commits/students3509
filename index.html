@@ -1304,50 +1304,36 @@
         }
 
         if (trailOpacity > 0) {
-          const gradient = trailContext.createLinearGradient(
-            trail[0].x,
-            trail[0].y,
-            trail[trail.length - 1].x,
-            trail[trail.length - 1].y,
-          );
-          gradient.addColorStop(0, "rgba(230, 109, 131, 0.34)");
-          gradient.addColorStop(0.45, "rgba(238, 131, 157, 0.22)");
-          gradient.addColorStop(1, "rgba(249, 151, 184, 0.02)");
+          trail.forEach((point, index) => {
+            if (index % 2 !== 0) {
+              return;
+            }
 
-          trailContext.beginPath();
-          trailContext.moveTo(trail[0].x, trail[0].y);
-          for (let index = 1; index < trail.length - 1; index += 1) {
-            const midpointX = (trail[index].x + trail[index + 1].x) / 2;
-            const midpointY = (trail[index].y + trail[index + 1].y) / 2;
-            trailContext.quadraticCurveTo(trail[index].x, trail[index].y, midpointX, midpointY);
-          }
-          trailContext.lineTo(trail[trail.length - 1].x, trail[trail.length - 1].y);
-          trailContext.globalAlpha = trailOpacity;
-          trailContext.strokeStyle = gradient;
-          trailContext.lineWidth = 32;
-          trailContext.lineCap = "round";
-          trailContext.lineJoin = "round";
-          trailContext.shadowColor = "rgba(230, 109, 131, 0.32)";
-          trailContext.shadowBlur = 20;
-          trailContext.stroke();
-
-          const shine = trailContext.createLinearGradient(
-            trail[0].x,
-            trail[0].y,
-            trail[trail.length - 1].x,
-            trail[trail.length - 1].y,
-          );
-          shine.addColorStop(0, "rgba(255, 255, 255, 0.56)");
-          shine.addColorStop(0.55, "rgba(255, 255, 255, 0.2)");
-          shine.addColorStop(1, "rgba(255, 255, 255, 0)");
-          trailContext.shadowBlur = 0;
-          trailContext.strokeStyle = shine;
-          trailContext.lineWidth = 4;
-          trailContext.stroke();
+            const progress = index / (trail.length - 1);
+            const ripple = Math.sin(now / 130 + index * 0.8) * (1 + progress * 2);
+            const x = point.x + ripple * 0.35;
+            const y = point.y + ripple;
+            const radius = 4.8 - progress * 3;
+            const drop = trailContext.createRadialGradient(
+              x - radius * 0.3,
+              y - radius * 0.35,
+              0,
+              x,
+              y,
+              radius * 1.8,
+            );
+            drop.addColorStop(0, "rgba(255, 255, 255, 0.78)");
+            drop.addColorStop(0.3, "rgba(255, 203, 217, 0.58)");
+            drop.addColorStop(1, "rgba(230, 109, 131, 0)");
+            trailContext.globalAlpha = trailOpacity * (0.85 - progress * 0.4);
+            trailContext.fillStyle = drop;
+            trailContext.beginPath();
+            trailContext.ellipse(x, y, radius * 0.8, radius * 1.15, -0.25, 0, Math.PI * 2);
+            trailContext.fill();
+          });
         }
 
         trailContext.globalAlpha = 1;
-        trailContext.shadowBlur = 0;
         for (let index = sparkles.length - 1; index >= 0; index -= 1) {
           const sparkle = sparkles[index];
           const sparkleAge = now - sparkle.born;
@@ -1357,25 +1343,19 @@
           }
 
           const fade = 1 - sparkleAge / sparkle.duration;
-          const twinkle = 0.45 + Math.abs(Math.sin(sparkleAge / 35)) * 0.55;
-          const radius = sparkle.size;
+          const shimmer = 0.65 + Math.abs(Math.sin(sparkleAge / 45)) * 0.35;
+          const radius = sparkle.size * 1.4;
           trailContext.save();
           trailContext.translate(sparkle.x, sparkle.y);
-          trailContext.rotate(sparkle.rotation);
-          trailContext.globalAlpha = fade * twinkle;
-          trailContext.fillStyle = "#fff";
-          trailContext.shadowColor = "#f28ba3";
-          trailContext.shadowBlur = 8;
+          trailContext.globalAlpha = fade * shimmer;
+          trailContext.fillStyle = "rgba(255, 221, 231, 0.75)";
           trailContext.beginPath();
-          trailContext.moveTo(0, -radius * 2);
-          trailContext.lineTo(radius * 0.35, -radius * 0.35);
-          trailContext.lineTo(radius * 2, 0);
-          trailContext.lineTo(radius * 0.35, radius * 0.35);
-          trailContext.lineTo(0, radius * 2);
-          trailContext.lineTo(-radius * 0.35, radius * 0.35);
-          trailContext.lineTo(-radius * 2, 0);
-          trailContext.lineTo(-radius * 0.35, -radius * 0.35);
-          trailContext.closePath();
+          trailContext.ellipse(0, 0, radius * 0.75, radius, 0, 0, Math.PI * 2);
+          trailContext.fill();
+          trailContext.globalAlpha = fade * shimmer * 0.8;
+          trailContext.fillStyle = "#fff";
+          trailContext.beginPath();
+          trailContext.ellipse(-radius * 0.18, -radius * 0.28, radius * 0.2, radius * 0.28, -0.35, 0, Math.PI * 2);
           trailContext.fill();
           trailContext.restore();
         }
